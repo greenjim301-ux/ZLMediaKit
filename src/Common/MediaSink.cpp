@@ -23,7 +23,7 @@ bool MediaSink::addTrack(const Track::Ptr &track_in) {
         InfoL << "Only audio enabled, track ignored: " << track_in->getCodecName();
         return false;
     }
-    if (!_enable_audio) {
+    /*if (!_enable_audio) {
         // 关闭音频时，加快单视频流注册速度  [AUTO-TRANSLATED:4d5a361d]
         // Speed up single video stream registration when audio is off
         if (track_in->getTrackType() == TrackAudio) {
@@ -32,7 +32,7 @@ bool MediaSink::addTrack(const Track::Ptr &track_in) {
             InfoL << "Audio disabled, audio track ignored";
             return false;
         }
-    }
+    }*/
     if (_all_track_ready) {
         WarnL << "All track is ready, add track too late: " << track_in->getCodecName();
         return false;
